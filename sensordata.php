@@ -6,9 +6,6 @@ require 'config.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 	$api_key = escape_data($_POST["api_key"]);
-        //print_r($_POST);
-        //echo "<br>PROJECT_API_KEY: ".PROJECT_API_KEY."<br>";
-	//MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
 	if($api_key == PROJECT_API_KEY) {
 		$temperature = escape_data($_POST["temperature"]);
 		$humidity = escape_data($_POST["humidity"]);
@@ -22,12 +19,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 		echo "OK. INSERT ID: ";
 		echo $db->insert_id;
 	}
-	//MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
 	else
 	{
 		echo "Wrong API Key";
 	}
-	//MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
 }
 //----------------------------------------------------------------------------
 else
